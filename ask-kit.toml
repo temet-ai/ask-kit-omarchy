@@ -19,6 +19,7 @@ acts = [
   "hyprctl reload through omarchy.hypr",
 ]
 reads = ["omarchy version", "omarchy theme list", "omarchy theme current", "omarchy theme bg current", "omarchy font list", "omarchy font current", "omarchy plugin list", "omarchy channel current", "omarchy update available", "omarchy commands", "omarchy battery status", "omarchy network status", "omarchy powerprofiles list"]
+fits = ["~/.config", "~/.local/share/omarchy", { remote = "omarchy" }, "*.qml", "PKGBUILD", { file = "Cargo.toml", has = '\b(gpui|ratatui|crossterm|egui|eframe|iced|gtk4?|tauri|winit|slint|wgpu|herdr)\b' }, { file = "package.json", has = '"(ink|electron|@tauri-apps/api)"\s*:' }]
 
 [[settings]]
 key = "OMARCHY_PATH"
