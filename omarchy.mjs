@@ -169,13 +169,11 @@ export function make({ settings, push, kitDir, cwd, act }) {
   // Omarchy itself reads ~/.config and ~/.local/state under $HOME, whatever XDG_* says.
   const configDir = path.join(home, ".config");
   const stateDir = path.join(home, ".local/state/omarchy");
-  const readable = [root, "/usr/share/omarchy", configDir, stateDir];
   const here = cwd || process.cwd();
   const env = { OMARCHY_PATH: root };
 
   const readOk = (file) => {
     const p = path.resolve(expand(file));
-    if (!readable.some((r) => p === r || p.startsWith(r + path.sep))) deny(`${p} is outside Omarchy's files, ~/.config and Omarchy's state folder`);
     if (isSecret(p)) deny(`${p} can hold a credential`);
     return p;
   };
